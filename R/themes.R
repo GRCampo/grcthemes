@@ -8,7 +8,7 @@
 
 .grc_themes <- list(
 
-  GRC_greenOlive = list(
+  greenOlive = list(
     # Fontes do HTML (Google Fonts)
     fonts_url = paste0(
       "https://fonts.googleapis.com/css2?",
@@ -17,7 +17,7 @@
       "&family=Lato:ital,wght@0,400;0,700;1,400",
       "&display=swap"
     ),
-    # Fontes dos plots (arquivos em inst/themes/GRC_greenOlive/fonts/)
+    # Fontes dos plots (arquivos em inst/themes/greenOlive/fonts/)
     fonts = list(
       "Lato" = c(plain = "Lato-Regular.ttf", bold = "Lato-Bold.ttf",
                  italic = "Lato-Italic.ttf", bolditalic = "Lato-BoldItalic.ttf"),
@@ -42,7 +42,7 @@
     div = c("#2F4B66", "#6A8FB0", "#B7CADB", "#F3ECDD", "#EDC2A6", "#C9774C", "#7E3F22") # azul - creme - terracota
   ),
 
-  GRC_darkWinter = list(
+  darkWinter = list(
     # Fontes do HTML (Google Fonts)
     fonts_url = paste0(
       "https://fonts.googleapis.com/css2?",
@@ -51,7 +51,7 @@
       "&family=Lato:ital,wght@0,400;0,700;1,400",
       "&display=swap"
     ),
-    # Fontes dos plots (arquivos em inst/themes/GRC_darkWinter/fonts/)
+    # Fontes dos plots (arquivos em inst/themes/darkWinter/fonts/)
     fonts = list(
       "Lato" = c(plain = "Lato-Regular.ttf", bold = "Lato-Bold.ttf",
                  italic = "Lato-Italic.ttf", bolditalic = "Lato-BoldItalic.ttf"),

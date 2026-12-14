@@ -7,8 +7,8 @@ scales.
 
 | Theme | Look |
 |---|---|
-| `GRC_greenOlive` | dark olive, peach and sand · League Spartan / Libre Baskerville / Lato |
-| `GRC_darkWinter` | navy, wine and sand · League Spartan / Libre Baskerville / Lato |
+| `greenOlive` | dark olive, peach and sand · League Spartan / Libre Baskerville / Lato |
+| `darkWinter` | navy, wine and sand · League Spartan / Libre Baskerville / Lato |
 
 ## Install
 
@@ -30,17 +30,17 @@ scales, systemfonts, ragg. Optional: plotly.
 ---
 title: "My report"
 output:
-  grcthemes::GRC_greenOlive:
+  grcthemes::greenOlive:
     code_folding: show
 ---
 ```
 
 Or in RStudio: *File > New File > R Markdown > From Template* and pick
 
-- **GRC greenOlive - guide**: every feature, working, with the syntax next to it.
+- **greenOlive - guide**: every feature, working, with the syntax next to it.
   Start here.
-- **GRC greenOlive - blank**: empty report.
-- **GRC darkWinter - guide** and **GRC darkWinter - blank**: the same, in dark winter.
+- **greenOlive - blank**: empty report.
+- **darkWinter - guide** and **darkWinter - blank**: the same, in dark winter.
 
 Rendering needs internet once (the page fonts come from Google Fonts and are
 embedded in the HTML); the resulting file works offline.
@@ -65,7 +65,7 @@ embedded in the HTML); the resulting file works offline.
   `scale_colour_greenOlive()`, `scale_fill_greenOlive_c("seq" | "div")`, ...
   Each theme has its own set: `theme_darkWinter()`, `darkWinter_colors()`, ...
 
-All options: `?GRC_greenOlive` (the same in every theme).
+All options: `?greenOlive` (the same in every theme).
 
 ## Your logos
 
@@ -96,8 +96,8 @@ grcthemes/
 │   ├── ggplot.R            # shared ggplot helpers
 │   ├── gallery.R           # grc_gallery() and the gallery chunk option
 │   ├── download.R          # 300 dpi download button (knitr hooks)
-│   ├── GRC_greenOlive.R    # the GRC_greenOlive format + its ggplot functions
-│   ├── GRC_darkWinter.R    # the same for GRC_darkWinter
+│   ├── greenOlive.R        # the greenOlive format + its ggplot functions
+│   ├── darkWinter.R        # the same for darkWinter
 │   └── zzz.R               # registers the plot fonts when the package loads
 └── inst/
     ├── themes/
@@ -107,36 +107,36 @@ grcthemes/
     │   │   ├── grc.js          # menus, folding, galleries, download, footnotes
     │   │   ├── callouts.lua    # ::: note / self / attention
     │   │   └── logos/          # placeholder logos: logo_* (badge) and logo_white_*
-    │   ├── GRC_greenOlive/
+    │   ├── greenOlive/
     │   │   ├── theme.css       # colours and fonts (CSS variables only)
     │   │   └── fonts/          # .ttf files for plots + OFL licences
-    │   └── GRC_darkWinter/     # same structure
+    │   └── darkWinter/         # same structure
     └── rmarkdown/templates/
-        ├── GRC_greenOlive/         # guide template
-        ├── GRC_greenOlive_blank/   # blank template
-        ├── GRC_darkWinter/         # guide template
-        └── GRC_darkWinter_blank/   # blank template
+        ├── greenOlive/             # guide template
+        ├── greenOlive_blank/       # blank template
+        ├── darkWinter/             # guide template
+        └── darkWinter_blank/       # blank template
 ```
 
 ## Adding a new theme
 
-Example: `GRC_blueSea`.
+Example: `blueSea`.
 
-1. **Colours and fonts of the page**: copy `inst/themes/GRC_greenOlive/` to
-   `inst/themes/GRC_blueSea/` and change the values in `theme.css`.
+1. **Colours and fonts of the page**: copy `inst/themes/greenOlive/` to
+   `inst/themes/blueSea/` and change the values in `theme.css`.
    Optional: `img/header.png` / `img/footer.png` (background images) and
    `logos/` (logos only for this theme; otherwise `shared/logos` is used).
-2. **Plot fonts**: put the `.ttf` files in `inst/themes/GRC_blueSea/fonts/`
+2. **Plot fonts**: put the `.ttf` files in `inst/themes/blueSea/fonts/`
    (download from Google Fonts, keep the OFL licence file).
-3. **Registry**: in `R/themes.R`, copy the `GRC_greenOlive = list(...)` entry,
-   rename it `GRC_blueSea` and set `fonts_url`, `fonts`, `plot`, `palette`,
+3. **Registry**: in `R/themes.R`, copy the `greenOlive = list(...)` entry,
+   rename it `blueSea` and set `fonts_url`, `fonts`, `plot`, `palette`,
    `seq` and `div`.
-4. **Functions**: copy `R/GRC_greenOlive.R` to `R/GRC_blueSea.R` and replace
-   `GRC_greenOlive` / `greenOlive` with `GRC_blueSea` / `blueSea`.
-5. **Package files**: add `'GRC_blueSea.R'` to `Collate:` in `DESCRIPTION`
+4. **Functions**: copy `R/greenOlive.R` to `R/blueSea.R` and replace
+   `greenOlive` with `blueSea` everywhere.
+5. **Package files**: add `'blueSea.R'` to `Collate:` in `DESCRIPTION`
    (before `'zzz.R'`), then run `roxygen2::roxygenise()` to update
    `NAMESPACE` and the help pages in `man/` (never edit those by hand).
-6. **Templates** (optional): copy `inst/rmarkdown/templates/GRC_greenOlive*`
+6. **Templates** (optional): copy `inst/rmarkdown/templates/greenOlive*`
    and change the `output:` line.
 7. Reinstall and render the guide with the new theme.
 

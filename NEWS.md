@@ -1,3 +1,11 @@
+# grcthemes 0.3.0
+
+* **Breaking change**: the themes lost the `GRC_` prefix. `GRC_greenOlive` is now
+  `greenOlive` and `GRC_darkWinter` is now `darkWinter`; the old names no longer
+  work. In existing reports, change the YAML to `output: grcthemes::greenOlive`.
+* The RStudio templates were renamed the same way. Colours, fonts and the
+  ggplot2 functions are unchanged.
+
 # grcthemes 0.2.0
 
 * New theme: `GRC_darkWinter` (navy, wine and sand; same fonts and layout as

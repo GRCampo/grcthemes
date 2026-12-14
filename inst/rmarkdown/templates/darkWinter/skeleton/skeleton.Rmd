@@ -1,10 +1,10 @@
 ---
-title: "GRC darkWinter"
+title: "darkWinter"
 subtitle: "Guide to everything the theme can do"
 author: "Gabriela Romero Campos"
 date: "`r Sys.Date()`"
 output:
-  grcthemes::GRC_darkWinter:
+  grcthemes::darkWinter:
     code_folding: show        # show | hide | none
     # --- every option, with its default -----------------------------------
     # intro_label: "Overview"   # side-menu label for text before the first ##
@@ -39,7 +39,7 @@ plots <- data.frame(site  = rep(sites, each = 30),
 
 This document is both a **demo** and a **cheat sheet**: every page shows a
 feature working and, right below, how to write it. Create it again any time
-from RStudio: *File > New File > R Markdown > From Template > GRC darkWinter - guide*.
+from RStudio: *File > New File > R Markdown > From Template > darkWinter - guide*.
 
 Text written between a `#` heading and its first `##` (like this paragraph)
 becomes the first side-menu item, labelled **Overview** (`intro_label`).
@@ -81,7 +81,7 @@ with its default value (commented out).
 
 ```yaml
 output:
-  grcthemes::GRC_darkWinter:
+  grcthemes::darkWinter:
     code_folding: hide
     self_notes: false
     download_dpi: 600
@@ -365,7 +365,7 @@ plotly::plot_ly(ndvi, x = ~day, y = ~ndvi, color = ~site,
 
 | Function | |
 |---|---|
-| `GRC_darkWinter()` | the output format (`output: grcthemes::GRC_darkWinter`) |
+| `darkWinter()` | the output format (`output: grcthemes::darkWinter`) |
 | `grc_themes()` | themes installed |
 | `grc_gallery(files, captions)` | gallery from image files |
 | `darkWinter_colors()`, `darkWinter_palette` | colours |
@@ -373,4 +373,4 @@ plotly::plot_ly(ndvi, x = ~day, y = ~ndvi, color = ~site,
 | `scale_colour_darkWinter_c()`, `scale_fill_darkWinter_c()` | continuous scales (`"seq"`, `"div"`) |
 | `theme_darkWinter()` | ggplot theme |
 
-Help pages: `?GRC_darkWinter`, `?theme_darkWinter`, etc.
+Help pages: `?darkWinter`, `?theme_darkWinter`, etc.

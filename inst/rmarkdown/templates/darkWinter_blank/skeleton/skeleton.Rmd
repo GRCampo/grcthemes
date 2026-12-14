@@ -4,7 +4,7 @@ subtitle: "Subtitle"
 author: "Gabriela Romero Campos"
 date: "`r Sys.Date()`"
 output:
-  grcthemes::GRC_darkWinter:
+  grcthemes::darkWinter:
     code_folding: show
     self_notes: true
 ---
