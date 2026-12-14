@@ -32,17 +32,18 @@
   header_img <- pick_img(header_img, "header.png")
   footer_img <- pick_img(footer_img, "footer.png")
 
-  # Logos, em ordem de prioridade:
-  #   1. argumento `logos` (YAML): arquivos OU uma pasta
-  #   2. options(grcthemes.logos = ...) (ex.: no .Rprofile): arquivos OU uma pasta
-  #   3. pasta logos/ do tema  4. logos de exemplo do pacote (shared/logos)
+  # Logos: so aparecem se pedidos no YAML (argumento `logos`)
+  #   arquivos OU uma pasta -> esses logos
+  #   true -> options(grcthemes.logos = ...) (ex.: no .Rprofile): arquivos OU uma pasta;
+  #           sem a opcao: pasta logos/ do tema ou logos de exemplo (shared/logos)
   # Numa pasta, valem os arquivos logo_*:
   #   com selo  (logo_chip = TRUE)  -> logo_*          (versoes coloridas)
   #   sem selo  (logo_chip = FALSE) -> logo_white_*    (cai p/ coloridas se nao houver)
-  if (is.null(logos)) logos <- getOption("grcthemes.logos")
-  if (is.null(logos)) {
-    logos <- .grc_path(theme, "logos")
-    if (!nzchar(logos)) logos <- .grc_path("shared", "logos")
+  if (isFALSE(logos)) logos <- NULL
+  if (isTRUE(logos)) {
+    logos <- getOption("grcthemes.logos")
+    if (is.null(logos)) logos <- .grc_path(theme, "logos")
+    if (identical(logos, "")) logos <- .grc_path("shared", "logos")
   }
   if (length(logos) == 1 && dir.exists(logos)) {
     all <- list.files(logos, pattern = "^logo_.*\\.(svg|png|jpe?g|webp)$",

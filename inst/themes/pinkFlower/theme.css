@@ -1,0 +1,41 @@
+/* =====================================================================
+   pinkFlower  -  cores e fontes do tema
+   ---------------------------------------------------------------------
+   Este arquivo so define variaveis. Layout e componentes ficam em
+   ../shared/grc.css (compartilhado por todos os temas).
+   Para criar um tema novo: copie esta pasta, troque os valores abaixo.
+   As fontes sao carregadas pela URL do Google Fonts definida em
+   R/themes.R (fonts_url) e, para os plots, pelos .ttf em ../shared/fonts/.
+   ===================================================================== */
+:root {
+  --grc-primary:           #9E3A52;  /* menu principal (fundo), titulos, links */
+  --grc-primary-text:      #FFFFFF;  /* texto sobre a cor principal */
+  --grc-footer-bg:         #4A1D2B;  /* rodape (sem imagem) */
+  --grc-footer-text:       #F1ECF5;  /* texto do rodape */
+  --grc-accent:            #C9E2C3;  /* destaque sobre fundo escuro (menu principal) */
+  --grc-accent-strong:     #3F7A4B;  /* destaque sobre fundo claro (menu lateral) */
+  --grc-accent-soft:       #E1EEDF;  /* fundo do item lateral ativo */
+  --grc-side-bg:           #F1ECF5;  /* fundo do menu lateral */
+  --grc-side-text:         #6E2A3E;  /* texto do menu lateral */
+  --grc-border:            #DDD3E3;  /* bordas, linhas de tabela */
+  --grc-code-bg:           #F7F4F9;  /* fundo dos blocos de codigo */
+  --grc-bg:                #FFFCFD;  /* fundo do corpo */
+  --grc-text:              #2B2229;  /* texto do corpo */
+  --grc-muted:             #6A5F69;  /* textos secundarios */
+
+  /* ---- CAIXAS DE NOTA (::: note / ::: self / ::: attention) ---- */
+  --grc-note-line:         #9E3A52;
+  --grc-note-bg:           rgba(241, 236, 245, .55);
+  --grc-self-line:         #3F5E91;
+  --grc-self-title:        #3F5E91;
+  --grc-self-bg:           rgba(63, 94, 145, .09);
+  --grc-attention-line:    #C54F42;
+  --grc-attention-title:   #98352A;
+  --grc-attention-bg:      rgba(197, 79, 66, .10);
+  --grc-attention-frame:   rgba(197, 79, 66, .45);
+
+  /* ---- fontes ---- */
+  --grc-font-title:  "League Spartan", "Segoe UI", sans-serif;      /* titulo, ## e ###   */
+  --grc-font-accent: "Libre Baskerville", Georgia, serif;           /* subtitulo, citacoes, legendas */
+  --grc-font-body:   "Lato", "Segoe UI", system-ui, sans-serif;     /* texto, menus, tabelas */
+}

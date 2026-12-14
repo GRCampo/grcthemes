@@ -1,3 +1,14 @@
+# grcthemes 0.4.0
+
+* Six new themes: `pinkFlower`, `calmSpring`, `cottonCandy`, `forestLake`, `sunset`
+  and `colorSafe` (Okabe-Ito colours, for colour-blind readers). Each has its own
+  ggplot2 theme, 8-colour palette, continuous scales and a blank RStudio template.
+* **Changed default**: the header has no logos unless you ask for them in the YAML.
+  `logos: true` shows the ones set with `options(grcthemes.logos = ...)`, or the
+  placeholders; a folder or a list of files works as before.
+* Small previous / next links at the end of each page, with the name of the page
+  they lead to. They follow the reading order and continue into the next tab.
+
 # grcthemes 0.3.0
 
 * **Breaking change**: the themes lost the `GRC_` prefix. `GRC_greenOlive` is now

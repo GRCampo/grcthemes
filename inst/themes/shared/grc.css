@@ -224,6 +224,20 @@ body.grc.grc-no-side #grc-sidemenu { display: none; }
 .grc-dl-btn:hover { color: var(--grc-accent-strong); border-color: var(--grc-accent-strong); }
 @media (hover: none) { .grc-dl-btn { opacity: .85; } }   /* telas de toque: sempre visivel */
 
+/* ---------- anterior / proxima (fim de cada pagina) ---------- */
+.grc-pager {
+  display: flex; justify-content: space-between; gap: 24px;
+  margin-top: 2.5em; padding-top: 10px; border-top: 1px solid var(--grc-border);
+  font-size: .85rem;
+}
+#grc-content .grc-pager a {
+  display: flex; gap: 6px; max-width: calc(50% - 12px); padding: 4px 0;
+  color: var(--grc-muted); text-decoration: none;
+}
+#grc-content .grc-pager a:hover { color: var(--grc-accent-strong); }
+#grc-content .grc-pager .grc-pager-next { flex-direction: row-reverse; margin-left: auto; }
+.grc-pager-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
 /* secoes escondidas pelo JS */
 .grc-hidden { display: none !important; }
 

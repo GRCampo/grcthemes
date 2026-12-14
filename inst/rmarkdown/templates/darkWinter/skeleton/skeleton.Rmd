@@ -6,12 +6,14 @@ date: "`r Sys.Date()`"
 output:
   grcthemes::darkWinter:
     code_folding: show        # show | hide | none
+    logos: true               # header logos; here, the two placeholders (default: none)
     # --- every option, with its default -----------------------------------
     # intro_label: "Overview"   # side-menu label for text before the first ##
     # self_notes: true          # false = remove all "::: self" boxes (version to share)
     # footer_author: "Gabriela Romero Campos"   # "" = only the update time
     # logo_chip: true           # false = white logos directly on the header
-    # logos: "C:/my/logos"     # folder with logo_* files, or ["a.png", "b.png"]; [] = none
+    # logos: false              # true = options(grcthemes.logos); or "C:/my/logos" (folder with
+    #                           # logo_* files); or ["a.png", "b.png"]
     # header_img: "img/bg.png"  # background image behind the title
     # footer_img: "img/ft.png"  # background image behind the footer text
     # ggplot_defaults: true     # false = do not apply the theme to ggplots
@@ -72,7 +74,8 @@ Short introduction (side-menu item "Overview").
 **Links between pages** work with the heading id (lower case, spaces become
 `-`): `[see the callouts](#callouts)` gives [see the callouts](#callouts).
 Custom ids: `## My page {#my-id}`. Back/forward buttons and reloading the page
-keep the current position.
+keep the current position. The small links at the end of each page go to the
+previous and next page, in reading order, across tabs.
 
 ## YAML options
 

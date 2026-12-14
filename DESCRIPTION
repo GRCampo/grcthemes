@@ -1,12 +1,14 @@
 Package: grcthemes
 Title: R Markdown HTML Themes by GRC
-Version: 0.3.0
+Version: 0.4.0
 Authors@R: person("Gabriela", "Romero Campos", email = "grcampos@ksu.edu", role = c("aut", "cre"))
 Description: R Markdown HTML output formats with a fixed header, a main menu
     built from level-1 headings, a section-dependent side menu, and a fixed
     footer. Includes callout boxes, code folding, image galleries, high
     resolution download buttons for figures, and matching 'ggplot2' themes,
-    colour palettes and scales. Themes: greenOlive, darkWinter.
+    colour palettes and scales. Themes: greenOlive, darkWinter,
+    pinkFlower, calmSpring, cottonCandy, forestLake, sunset and colorSafe
+    (for colour-blind readers).
 License: MIT + file LICENSE
 URL: https://github.com/GRCampo/grcthemes
 BugReports: https://github.com/GRCampo/grcthemes/issues
@@ -22,5 +24,11 @@ Collate:
     'download.R'
     'greenOlive.R'
     'darkWinter.R'
+    'pinkFlower.R'
+    'calmSpring.R'
+    'cottonCandy.R'
+    'forestLake.R'
+    'sunset.R'
+    'colorSafe.R'
     'zzz.R'
 Config/roxygen2/version: 8.1.0

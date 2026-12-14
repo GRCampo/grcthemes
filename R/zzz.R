@@ -5,12 +5,16 @@ NULL
 # Ao carregar o pacote: registra as fontes de todos os temas no systemfonts
 # (usadas pelo device ragg nos plots), sem precisar instalar nada no sistema.
 .onLoad <- function(libname, pkgname) {
+  # Arquivos: pasta fonts/ do tema, se existir; senao, shared/fonts/.
+  done <- character()
   for (theme in names(.grc_themes)) {
-    for (family in names(.grc_themes[[theme]]$fonts)) {
+    for (family in setdiff(names(.grc_themes[[theme]]$fonts), done)) {
+      done <- c(done, family)
       files <- .grc_themes[[theme]]$fonts[[family]]
       f <- function(slot, fallback) {
         x <- if (!is.na(files[slot])) files[[slot]] else files[[fallback]]
-        system.file("themes", theme, "fonts", x, package = pkgname)
+        own <- system.file("themes", theme, "fonts", x, package = pkgname)
+        if (nzchar(own)) own else system.file("themes", "shared", "fonts", x, package = pkgname)
       }
       try(systemfonts::register_font(
         family,

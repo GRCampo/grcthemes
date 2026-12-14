@@ -5,7 +5,7 @@
    ../shared/grc.css (compartilhado por todos os temas).
    Para criar um tema novo: copie esta pasta, troque os valores abaixo.
    As fontes sao carregadas pela URL do Google Fonts definida em
-   R/themes.R (fonts_url) e, para os plots, pelos .ttf em fonts/.
+   R/themes.R (fonts_url) e, para os plots, pelos .ttf em ../shared/fonts/.
    ===================================================================== */
 :root {
   /* Azul-marinho e noite */

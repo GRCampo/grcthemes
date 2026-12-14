@@ -27,9 +27,9 @@ darkWinter(
 
 \item{logos}{Logos shown on the right of the header: image paths (in order) or
 a folder with `logo_*` files (colour) and `logo_white_*` files (white).
-NULL = `getOption("grcthemes.logos")` if set, otherwise two placeholder
-logos; `character(0)` = no logos. Tip: put
-`options(grcthemes.logos = "path/to/my/logos")` in your `.Rprofile`.}
+NULL (default) or FALSE = no logos. TRUE = the files or folder set with
+`options(grcthemes.logos = "path/to/my/logos")` (e.g. in your `.Rprofile`),
+or two placeholder logos if that option is not set.}
 
 \item{logo_chip}{TRUE puts logos on a light rounded badge (keeps original colours);
 FALSE shows the white versions directly on the header.}

@@ -253,6 +253,55 @@
     if (!box.querySelector("li")) box.parentNode.removeChild(box);
   }
 
+  /* ---------- anterior / proxima ----------
+   * Dois links discretos no fim do corpo, na ordem de leitura: as paginas ## de
+   * uma aba e depois a aba seguinte. Devolve a funcao que atualiza os links.
+   */
+  function setupPager(content, chapters) {
+    var pages = [];
+    chapters.forEach(function (ch) {
+      var subs = childSections(ch, 2);
+      (subs.length ? subs : [ch]).forEach(function (sec) { pages.push({ ch: ch, sec: sec }); });
+    });
+    if (pages.length < 2) return function () {};
+
+    var nav = document.createElement("nav");
+    nav.className = "grc-pager";
+    nav.setAttribute("aria-label", "Previous and next page");
+    function addLink(side, arrow) {
+      var a = document.createElement("a");
+      a.className = "grc-pager-" + side;
+      a.innerHTML = '<span aria-hidden="true">' + arrow + '</span><span class="grc-pager-label"></span>';
+      nav.appendChild(a);
+      return a;
+    }
+    var prev = addLink("prev", "&larr;");
+    var next = addLink("next", "&rarr;");
+    content.appendChild(nav);
+
+    // nome da pagina; se ela fica em outra aba, inclui o nome da aba
+    function label(page, ch) {
+      var intro = page.sec.getAttribute("data-label");
+      var name = intro || headingText(page.sec);
+      if (page.ch === ch || page.sec === page.ch) return name;
+      return intro ? headingText(page.ch) : headingText(page.ch) + " \u00b7 " + name;
+    }
+    function set(a, page, ch, what) {
+      a.classList.toggle("grc-hidden", !page);
+      if (!page) return;
+      var text = label(page, ch);
+      a.href = "#" + page.sec.id;
+      a.title = text;
+      a.setAttribute("aria-label", what + " page: " + text);
+      a.querySelector(".grc-pager-label").textContent = text;
+    }
+    return function (ch, sub) {
+      var i = pages.findIndex(function (p) { return p.sec === (sub || ch); });
+      set(prev, pages[i - 1], ch, "Previous");
+      set(next, pages[i + 1], ch, "Next");
+    };
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     var content  = document.getElementById("grc-content");
     var mainMenu = document.getElementById("grc-mainmenu");
@@ -318,6 +367,7 @@
       syncAll();
     }
 
+    var updatePager = setupPager(content, chapters);
     var current = { ch: null, sub: null };
 
     function buildSide(ch) {
@@ -351,6 +401,7 @@
 
       var changed = current.ch !== ch || current.sub !== sub;
       current = { ch: ch, sub: sub };
+      updatePager(ch, sub);
 
       if (scrollTarget) scrollTarget.scrollIntoView();
       else if (changed) content.scrollTop = 0;
