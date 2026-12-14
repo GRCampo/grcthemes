@@ -1,0 +1,3 @@
+name: GRC report - blank, choose the palette
+description: Empty report; the colour palette is set in the YAML (green by default).
+create_dir: false

@@ -9,6 +9,9 @@ scales.
 |---|---|
 | `GRC_greenOlive` | dark olive, peach and sand · League Spartan / Libre Baskerville / Lato |
 
+The `GRC_report` format uses the same layout and fonts and lets you choose the
+[colour palette](#colour-palettes) in the YAML.
+
 ## Install
 
 ```r
@@ -21,7 +24,7 @@ install.packages("path/to/grcthemes", repos = NULL, type = "source")
 ```
 
 Dependencies (installed automatically): rmarkdown, knitr, htmltools, ggplot2,
-scales, systemfonts, ragg. Optional: plotly.
+scales, systemfonts, ragg, fishualize. Optional: plotly.
 
 ## Use
 
@@ -39,9 +42,36 @@ Or in RStudio: *File > New File > R Markdown > From Template* and pick
 - **GRC greenOlive - guide**: every feature, working, with the syntax next to it.
   Start here.
 - **GRC greenOlive - blank**: empty report.
+- **GRC report - blank, choose the palette**: empty report with the `palette` option.
 
 Rendering needs internet once (the page fonts come from Google Fonts and are
 embedded in the HTML); the resulting file works offline.
+
+## Colour palettes
+
+`GRC_report` accepts any palette of the
+[fishualize](https://github.com/nschiett/fishualize) package, so a new colour does
+not need a new theme. Without `palette`, the report is green.
+
+```yaml
+output:
+  grcthemes::GRC_report:
+    palette: Zebrasoma_velifer
+```
+
+```r
+fishualize::fish_palettes()                    # all names
+fishualize::fishualize("Zebrasoma_velifer")    # preview one
+```
+
+- **Plots**: ggplots use the original fish colours by default. Each palette has 5
+  colours; other numbers of groups are interpolated, as in fishualize. Unlike the
+  green palette, these are not checked for colour blindness, and some include very
+  light colours.
+- **Page**: menus, headings, links, callouts and footer use shades derived from the
+  fish colours, darkened or lightened where needed to keep the text readable.
+- Functions with `greenOlive` in the name always give the green colours. To set a
+  fish scale by hand, use `fishualize::scale_fill_fish()` and related functions.
 
 ## Features
 
@@ -62,7 +92,7 @@ embedded in the HTML); the resulting file works offline.
   Functions: `theme_greenOlive()`, `greenOlive_colors()`,
   `scale_colour_greenOlive()`, `scale_fill_greenOlive_c("seq" | "div")`, ...
 
-All options: `?GRC_greenOlive`.
+All options: `?GRC_greenOlive` and `?GRC_report`.
 
 ## Your logos
 
@@ -91,9 +121,11 @@ grcthemes/
 │   ├── themes.R            # theme registry: fonts, plot colours, palettes  <- edit for a new theme
 │   ├── format.R            # shared output-format engine
 │   ├── ggplot.R            # shared ggplot helpers
+│   ├── palette.R           # page and plot colours from a fishualize palette
 │   ├── gallery.R           # grc_gallery() and the gallery chunk option
 │   ├── download.R          # 300 dpi download button (knitr hooks)
 │   ├── GRC_greenOlive.R    # the GRC_greenOlive format + its ggplot functions
+│   ├── GRC_report.R        # the GRC_report format (`palette` option)
 │   └── zzz.R               # registers the plot fonts when the package loads
 └── inst/
     ├── themes/
@@ -108,10 +140,14 @@ grcthemes/
     │       └── fonts/          # .ttf files for plots + OFL licences
     └── rmarkdown/templates/
         ├── GRC_greenOlive/         # guide template
-        └── GRC_greenOlive_blank/   # blank template
+        ├── GRC_greenOlive_blank/   # blank template
+        └── GRC_report_blank/       # blank template with the `palette` option
 ```
 
 ## Adding a new theme
+
+Only needed for new fonts or your own colours; for other colours, see
+[Colour palettes](#colour-palettes).
 
 Example: `GRC_blueSea`.
 
