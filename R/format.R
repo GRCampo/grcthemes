@@ -16,10 +16,9 @@
                         dev = "ragg_png",
                         download_dpi = 300,
                         highlight = "tango",
-                        palette = NULL,
                         ...) {
 
-  spec <- .grc_apply_palette(.grc_theme(theme), palette)   # NULL = cores do tema
+  spec <- .grc_theme(theme)
   code_folding <- match.arg(code_folding)
   download_on <- !is.null(download_dpi) && !isFALSE(download_dpi)
   norm <- function(p) normalizePath(p, winslash = "/", mustWork = TRUE)
@@ -77,9 +76,6 @@
     htmltools::htmlDependency(paste0("grcthemes-", theme), version, src = .grc_path(theme),
                               stylesheet = "theme.css")   # depois do grc.css: sobrepoe
   )
-  if (!is.null(spec$css_vars)) {
-    deps <- c(deps, list(.grc_palette_dependency(spec$css_vars, version)))
-  }
 
   base <- rmarkdown::html_document(
     template = .grc_path("shared", "template.html"),
@@ -96,12 +92,12 @@
   saved <- NULL
   pre_knit <- function(input, ...) {
     if (!isTRUE(ggplot_defaults)) return(invisible())
-    pal <- if (is.null(spec$discrete)) list(unname(spec$palette)) else spec$discrete
+    pal <- unname(spec$palette)
     saved <<- list(
       theme = ggplot2::theme_get(),
       opts  = options(
-        ggplot2.discrete.colour   = pal,
-        ggplot2.discrete.fill     = pal,
+        ggplot2.discrete.colour   = list(pal),
+        ggplot2.discrete.fill     = list(pal),
         ggplot2.continuous.colour = function() .grc_scale_c(spec, "seq", aesthetics = "colour"),
         ggplot2.continuous.fill   = function() .grc_scale_c(spec, "seq", aesthetics = "fill")
       )

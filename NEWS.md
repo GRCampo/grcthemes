@@ -1,13 +1,3 @@
-# grcthemes 0.2.0
-
-* New format `GRC_report`: same layout, fonts and options as `GRC_greenOlive`,
-  plus `palette`, which takes any palette of the fishualize package
-  (e.g. `palette: Zebrasoma_velifer`). It changes the colours of the page and the
-  default ggplot2 colours. The default is still green (`palette: greenOlive`).
-* New RStudio template: *GRC report - blank, choose the palette*.
-* fishualize is now a dependency.
-* `GRC_greenOlive` is unchanged; existing reports keep working.
-
 # grcthemes 0.1.0
 
 * First theme: `GRC_greenOlive` (dark olive, peach and sand; League Spartan,
