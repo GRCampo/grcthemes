@@ -8,6 +8,7 @@ scales.
 | Theme | Look |
 |---|---|
 | `GRC_greenOlive` | dark olive, peach and sand · League Spartan / Libre Baskerville / Lato |
+| `GRC_darkWinter` | navy, wine and sand · League Spartan / Libre Baskerville / Lato |
 
 ## Install
 
@@ -39,6 +40,7 @@ Or in RStudio: *File > New File > R Markdown > From Template* and pick
 - **GRC greenOlive - guide**: every feature, working, with the syntax next to it.
   Start here.
 - **GRC greenOlive - blank**: empty report.
+- **GRC darkWinter - guide** and **GRC darkWinter - blank**: the same, in dark winter.
 
 Rendering needs internet once (the page fonts come from Google Fonts and are
 embedded in the HTML); the resulting file works offline.
@@ -61,8 +63,9 @@ embedded in the HTML); the resulting file works offline.
   continuous (sequential, diverging) scales, applied automatically in the report.
   Functions: `theme_greenOlive()`, `greenOlive_colors()`,
   `scale_colour_greenOlive()`, `scale_fill_greenOlive_c("seq" | "div")`, ...
+  Each theme has its own set: `theme_darkWinter()`, `darkWinter_colors()`, ...
 
-All options: `?GRC_greenOlive`.
+All options: `?GRC_greenOlive` (the same in every theme).
 
 ## Your logos
 
@@ -94,6 +97,7 @@ grcthemes/
 │   ├── gallery.R           # grc_gallery() and the gallery chunk option
 │   ├── download.R          # 300 dpi download button (knitr hooks)
 │   ├── GRC_greenOlive.R    # the GRC_greenOlive format + its ggplot functions
+│   ├── GRC_darkWinter.R    # the same for GRC_darkWinter
 │   └── zzz.R               # registers the plot fonts when the package loads
 └── inst/
     ├── themes/
@@ -103,12 +107,15 @@ grcthemes/
     │   │   ├── grc.js          # menus, folding, galleries, download, footnotes
     │   │   ├── callouts.lua    # ::: note / self / attention
     │   │   └── logos/          # placeholder logos: logo_* (badge) and logo_white_*
-    │   └── GRC_greenOlive/
-    │       ├── theme.css       # colours and fonts (CSS variables only)
-    │       └── fonts/          # .ttf files for plots + OFL licences
+    │   ├── GRC_greenOlive/
+    │   │   ├── theme.css       # colours and fonts (CSS variables only)
+    │   │   └── fonts/          # .ttf files for plots + OFL licences
+    │   └── GRC_darkWinter/     # same structure
     └── rmarkdown/templates/
         ├── GRC_greenOlive/         # guide template
-        └── GRC_greenOlive_blank/   # blank template
+        ├── GRC_greenOlive_blank/   # blank template
+        ├── GRC_darkWinter/         # guide template
+        └── GRC_darkWinter_blank/   # blank template
 ```
 
 ## Adding a new theme

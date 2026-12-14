@@ -1,3 +1,9 @@
+# grcthemes 0.2.0
+
+* New theme: `GRC_darkWinter` (navy, wine and sand; same fonts and layout as
+  `GRC_greenOlive`), with its own ggplot2 theme, 8-colour palette (colour-blind
+  checked), sequential and diverging scales, and two RStudio templates.
+
 # grcthemes 0.1.0
 
 * First theme: `GRC_greenOlive` (dark olive, peach and sand; League Spartan,

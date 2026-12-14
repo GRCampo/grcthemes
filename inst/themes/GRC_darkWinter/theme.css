@@ -1,0 +1,45 @@
+/* =====================================================================
+   GRC_darkWinter  -  cores e fontes do tema
+   ---------------------------------------------------------------------
+   Este arquivo so define variaveis. Layout e componentes ficam em
+   ../shared/grc.css (compartilhado por todos os temas).
+   Para criar um tema novo: copie esta pasta, troque os valores abaixo.
+   As fontes sao carregadas pela URL do Google Fonts definida em
+   R/themes.R (fonts_url) e, para os plots, pelos .ttf em fonts/.
+   ===================================================================== */
+:root {
+  /* Azul-marinho e noite */
+  --grc-primary:       #2C3F59;  /* menu principal (fundo), titulos, links */
+  --grc-primary-text:  #FFFFFF;  /* texto sobre o marinho                  */
+  --grc-footer-bg:     #141227;  /* noite: rodape (sem imagem)             */
+  --grc-footer-text:   #EFE7DF;
+  /* Vinho */
+  --grc-accent:        #E8AFBB;  /* destaque sobre fundo escuro (menu principal) */
+  --grc-accent-strong: #8A2540;  /* destaque sobre fundo claro (menu lateral)    */
+  --grc-accent-soft:   #F5E1E4;  /* fundo do item lateral ativo                  */
+  /* Areia */
+  --grc-side-bg:       #EFE7DF;  /* fundo do menu lateral                  */
+  --grc-side-text:     #2C3F59;  /* texto do menu lateral                  */
+  --grc-border:        #DCCFC4;  /* bordas, linhas de tabela               */
+  --grc-code-bg:       #F6F2EE;  /* fundo dos blocos de codigo             */
+  /* Neutros */
+  --grc-bg:            #FDFBF8;  /* fundo do corpo (branco quente)         */
+  --grc-text:          #1F1E2B;  /* texto do corpo                         */
+  --grc-muted:         #5E6472;  /* textos secundarios                     */
+
+  /* ---- CAIXAS DE NOTA (::: note / ::: self / ::: attention) ---- */
+  --grc-note-line:      #2C3F59;                  /* Note: marinho, discreta       */
+  --grc-note-bg:        rgba(217, 197, 180, .25); /* areia translucida             */
+  --grc-self-line:      #547D92;                  /* Note to self: azul, tracejada */
+  --grc-self-title:     #3D6274;
+  --grc-self-bg:        rgba(104, 155, 166, .10);
+  --grc-attention-line: #8A2540;                  /* Attention: vinho              */
+  --grc-attention-title:#721A34;
+  --grc-attention-bg:   rgba(138, 37, 64, .10);   /* quadro translucido            */
+  --grc-attention-frame:rgba(138, 37, 64, .45);
+
+  /* ---- fontes ---- */
+  --grc-font-title:  "League Spartan", "Segoe UI", sans-serif;      /* titulo, ## e ###   */
+  --grc-font-accent: "Libre Baskerville", Georgia, serif;           /* subtitulo, citacoes, legendas */
+  --grc-font-body:   "Lato", "Segoe UI", system-ui, sans-serif;     /* texto, menus, tabelas */
+}
