@@ -18,7 +18,8 @@ theme_pinkFlower(
 
 \item{legend}{Legend position.}
 
-\item{fonts}{Use the theme fonts.}
+\item{fonts}{TRUE = the theme fonts; FALSE = the device default; or the name of a
+font combination from \code{\link{grc_fonts}}, e.g. `"temporalis"`.}
 }
 \description{
 Near-white background, League Spartan titles, Libre Baskerville italic subtitle and

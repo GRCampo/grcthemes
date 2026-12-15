@@ -9,9 +9,10 @@ greenOlive(
   footer_img = NULL,
   logos = NULL,
   logo_chip = TRUE,
+  fonts = NULL,
   intro_label = "Overview",
   self_notes = TRUE,
-  footer_author = "Gabriela Romero Campos",
+  footer_author = NULL,
   code_folding = c("none", "show", "hide"),
   ggplot_defaults = TRUE,
   dev = "ragg_png",
@@ -34,11 +35,15 @@ or two placeholder logos if that option is not set.}
 \item{logo_chip}{TRUE puts logos on a light rounded badge (keeps original colours);
 FALSE shows the white versions directly on the header.}
 
+\item{fonts}{Font combination for titles, text and accents, e.g. `"temporalis"`.
+NULL (default) = the theme's own fonts. See \code{\link{grc_fonts}} for the names.}
+
 \item{intro_label}{Side-menu label for text placed before the first `##` of a section.}
 
 \item{self_notes}{FALSE removes every `::: self` box from the HTML (version to share).}
 
-\item{footer_author}{Name in the footer. `""` shows only the update time.}
+\item{footer_author}{Name in the footer. NULL (default) = the `author` of the YAML,
+if there is one. `""` shows only the update time.}
 
 \item{code_folding}{"none", "show" or "hide" (as in html_document). Per chunk:
 `class.source = "fold-show"` or `"fold-hide"`.}

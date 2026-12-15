@@ -1,3 +1,16 @@
+# grcthemes 0.5.0
+
+* New `fonts:` option, in every theme, to change the fonts of titles, text and
+  accents: `classic` (the default), `agape`, `stoic`, `tao`,
+  `sublime`, `temporalis` and `tener`. Any theme works with any set, and
+  the plots follow. `grc_fonts()` lists them; the ggplot themes take the same
+  names (`theme_sunset(fonts = "temporalis")`).
+* **Changed default**: the footer shows the `author:` of the YAML. Without an
+  author, it shows only the update time. `footer_author:` still sets another
+  name, and `footer_author: ""` hides the name.
+* README rewritten, with pictures of the themes and of what each part of the
+  page comes from.
+
 # grcthemes 0.4.0
 
 * Six new themes: `pinkFlower`, `calmSpring`, `cottonCandy`, `forestLake`, `sunset`

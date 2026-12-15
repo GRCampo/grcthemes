@@ -8,9 +8,10 @@
                         footer_img = NULL,
                         logos = NULL,
                         logo_chip = TRUE,
+                        fonts = NULL,
                         intro_label = "Overview",
                         self_notes = TRUE,
-                        footer_author = "Gabriela Romero Campos",
+                        footer_author = NULL,
                         code_folding = c("none", "show", "hide"),
                         ggplot_defaults = TRUE,
                         dev = "ragg_png",
@@ -19,6 +20,8 @@
                         ...) {
 
   spec <- .grc_theme(theme)
+  # fonts: combinacao de R/fonts.R no lugar das fontes do tema
+  if (!is.null(fonts)) spec <- .grc_apply_fontset(spec, .grc_fontset(fonts))
   code_folding <- match.arg(code_folding)
   download_on <- !is.null(download_dpi) && !isFALSE(download_dpi)
   norm <- function(p) normalizePath(p, winslash = "/", mustWork = TRUE)
@@ -62,7 +65,10 @@
     "--lua-filter", norm(.grc_path("shared", "callouts.lua")),
     "--metadata", paste0("grc_self_notes=", tolower(isTRUE(self_notes)))
   )
-  if (length(footer_author) && nzchar(footer_author)) {
+  # Rodape: footer_author (YAML) > author do documento > so a hora; "" ou false = so a hora
+  if (isFALSE(footer_author) || identical(footer_author, "")) {
+    pandoc_args <- c(pandoc_args, "--variable", "footer_no_author=true")
+  } else if (length(footer_author)) {
     pandoc_args <- c(pandoc_args, "--variable", paste0("footer_author=", footer_author))
   }
   if (!is.null(header_img)) pandoc_args <- c(pandoc_args, "--variable", paste0("header_img=", header_img))
@@ -77,6 +83,7 @@
     htmltools::htmlDependency(paste0("grcthemes-", theme), version, src = .grc_path(theme),
                               stylesheet = "theme.css")   # depois do grc.css: sobrepoe
   )
+  if (!is.null(spec$fontset)) deps <- c(deps, list(.grc_fontset_dep(spec$fontset, version)))
 
   base <- rmarkdown::html_document(
     template = .grc_path("shared", "template.html"),

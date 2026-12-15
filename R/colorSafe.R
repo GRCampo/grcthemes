@@ -19,9 +19,12 @@
 #'   or two placeholder logos if that option is not set.
 #' @param logo_chip TRUE puts logos on a light rounded badge (keeps original colours);
 #'   FALSE shows the white versions directly on the header.
+#' @param fonts Font combination for titles, text and accents, e.g. `"temporalis"`.
+#'   NULL (default) = the theme's own fonts. See \code{\link{grc_fonts}} for the names.
 #' @param intro_label Side-menu label for text placed before the first `##` of a section.
 #' @param self_notes FALSE removes every `::: self` box from the HTML (version to share).
-#' @param footer_author Name in the footer. `""` shows only the update time.
+#' @param footer_author Name in the footer. NULL (default) = the `author` of the YAML,
+#'   if there is one. `""` shows only the update time.
 #' @param code_folding "none", "show" or "hide" (as in html_document). Per chunk:
 #'   `class.source = "fold-show"` or `"fold-hide"`.
 #' @param ggplot_defaults TRUE applies theme_colorSafe() and the theme colours to all ggplots.
@@ -32,14 +35,14 @@
 #' @param ... Passed to rmarkdown::html_document().
 #' @export
 colorSafe <- function(header_img = NULL, footer_img = NULL, logos = NULL, logo_chip = TRUE,
-                           intro_label = "Overview", self_notes = TRUE,
-                           footer_author = "Gabriela Romero Campos",
+                           fonts = NULL, intro_label = "Overview", self_notes = TRUE,
+                           footer_author = NULL,
                            code_folding = c("none", "show", "hide"),
                            ggplot_defaults = TRUE, dev = "ragg_png", download_dpi = 300,
                            highlight = "tango", ...) {
   .grc_format("colorSafe",
               header_img = header_img, footer_img = footer_img, logos = logos,
-              logo_chip = logo_chip, intro_label = intro_label, self_notes = self_notes,
+              logo_chip = logo_chip, fonts = fonts, intro_label = intro_label, self_notes = self_notes,
               footer_author = footer_author, code_folding = match.arg(code_folding),
               ggplot_defaults = ggplot_defaults, dev = dev, download_dpi = download_dpi,
               highlight = highlight, ...)
@@ -117,7 +120,8 @@ scale_fill_colorSafe_c <- function(palette = c("seq", "div"), ..., midpoint = 0,
 #' @param base_size Base font size.
 #' @param grid Grid lines: "xy", "y", "x" or "none".
 #' @param legend Legend position.
-#' @param fonts Use the theme fonts.
+#' @param fonts TRUE = the theme fonts; FALSE = the device default; or the name of a
+#'   font combination from \code{\link{grc_fonts}}, e.g. `"temporalis"`.
 #' @export
 theme_colorSafe <- function(base_size = 12, grid = c("xy", "y", "x", "none"),
                              legend = "bottom", fonts = TRUE) {

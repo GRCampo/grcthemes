@@ -6,20 +6,27 @@ NULL
 # (usadas pelo device ragg nos plots), sem precisar instalar nada no sistema.
 .onLoad <- function(libname, pkgname) {
   # Arquivos: pasta fonts/ do tema, se existir; senao, shared/fonts/.
+  # Depois, as combinacoes de R/fonts.R (arquivos em shared/fonts/).
+  sources <- c(
+    lapply(names(.grc_themes), function(t) list(dir = t, fonts = .grc_themes[[t]]$fonts)),
+    lapply(.grc_font_sets, function(s) list(dir = "shared", fonts = s$files))
+  )
   done <- character()
-  for (theme in names(.grc_themes)) {
-    for (family in setdiff(names(.grc_themes[[theme]]$fonts), done)) {
+  for (src in sources) {
+    for (family in setdiff(names(src$fonts), done)) {
       done <- c(done, family)
-      files <- .grc_themes[[theme]]$fonts[[family]]
-      f <- function(slot, fallback) {
-        x <- if (!is.na(files[slot])) files[[slot]] else files[[fallback]]
-        own <- system.file("themes", theme, "fonts", x, package = pkgname)
+      files <- src$fonts[[family]]
+      # variante que faltar usa a proxima da lista (ex.: sem bold -> regular)
+      f <- function(...) {
+        slot <- intersect(c(...), names(files))[1]
+        x <- files[[slot]]
+        own <- system.file("themes", src$dir, "fonts", x, package = pkgname)
         if (nzchar(own)) own else system.file("themes", "shared", "fonts", x, package = pkgname)
       }
       try(systemfonts::register_font(
         family,
-        plain = f("plain", "plain"), bold = f("bold", "plain"),
-        italic = f("italic", "plain"), bolditalic = f("bolditalic", "bold")
+        plain = f("plain", "italic"), bold = f("bold", "plain"),
+        italic = f("italic", "plain"), bolditalic = f("bolditalic", "bold", "italic", "plain")
       ), silent = TRUE)
     }
   }
@@ -28,7 +35,8 @@ NULL
   # "nulo" antes de redesenhar no ragg. Esse pdf nao conhece as fontes dos temas e
   # geraria avisos; registramos apelidos (so afeta esse rascunho, nao as figuras).
   try({
-    families <- unique(unlist(lapply(.grc_themes, function(t) names(t$fonts))))
+    families <- unique(c(unlist(lapply(.grc_themes, function(t) names(t$fonts))),
+                         unlist(lapply(.grc_font_sets, function(s) names(s$files)))))
     new <- setdiff(families, names(grDevices::pdfFonts()))
     if (length(new)) {
       alias <- stats::setNames(rep(list(grDevices::pdfFonts()$Helvetica), length(new)), new)

@@ -52,7 +52,12 @@
 .grc_ggtheme <- function(spec, base_size = 12, grid = c("xy", "y", "x", "none"),
                          legend = "bottom", fonts = TRUE) {
   grid <- match.arg(grid)
+  if (is.character(fonts)) {   # nome de uma combinacao (R/fonts.R)
+    spec <- .grc_apply_fontset(spec, .grc_fontset(fonts))
+    fonts <- TRUE
+  }
   p <- spec$plot
+  accent_face <- if (isFALSE(p$accent_italic)) "plain" else "italic"
   body   <- if (fonts) p$font_body else ""
   title  <- if (fonts) p$font_title else ""
   accent <- if (fonts) p$font_accent else ""
@@ -60,6 +65,7 @@
   gl <- ggplot2::element_line(colour = p$grid, linewidth = 0.4)
   no <- ggplot2::element_blank()
 
+  if (fonts && !is.null(p$scale)) base_size <- base_size * p$scale
   ggplot2::theme_minimal(base_size = base_size, base_family = body) +
     ggplot2::theme(
       plot.background  = ggplot2::element_rect(fill = p$bg, colour = NA),
@@ -72,9 +78,9 @@
       axis.title = el(colour = p$text),
       plot.title    = el(family = title, face = "bold", colour = p$title,
                          size = ggplot2::rel(1.4), margin = ggplot2::margin(b = 4)),
-      plot.subtitle = el(family = accent, face = "italic", colour = p$muted,
+      plot.subtitle = el(family = accent, face = accent_face, colour = p$muted,
                          margin = ggplot2::margin(b = 10)),
-      plot.caption  = el(family = accent, face = "italic", colour = p$muted,
+      plot.caption  = el(family = accent, face = accent_face, colour = p$muted,
                          size = ggplot2::rel(0.8), hjust = 0),
       plot.title.position   = "plot",
       plot.caption.position = "plot",

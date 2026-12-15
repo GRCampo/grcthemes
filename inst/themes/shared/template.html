@@ -71,7 +71,7 @@ $if(footer_img)$
   <img src="$footer_img$" alt="">
 $endif$
   <div class="grc-footer-text">
-    $if(footer_author)$<span>$footer_author$</span>&nbsp;&middot;&nbsp;$endif$<span>Last update at $footer_stamp$</span>
+    $if(footer_no_author)$$elseif(footer_author)$<span>$footer_author$</span>&nbsp;&middot;&nbsp;$elseif(author)$<span>$for(author)$$if(author.name)$$author.name$$else$$author$$endif$$sep$, $endfor$</span>&nbsp;&middot;&nbsp;$endif$<span>Last update at $footer_stamp$</span>
   </div>
 </footer>
 

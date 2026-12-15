@@ -8,9 +8,10 @@ output:
     code_folding: show        # show | hide | none
     logos: true               # header logos; here, the two placeholders (default: none)
     # --- every option, with its default -----------------------------------
+    # fonts: "temporalis"       # font set for titles, text and accents; see grc_fonts()
     # intro_label: "Overview"   # side-menu label for text before the first ##
     # self_notes: true          # false = remove all "::: self" boxes (version to share)
-    # footer_author: "Gabriela Romero Campos"   # "" = only the update time
+    # footer_author: "Name"     # footer name; default: the author above; "" = only the update time
     # logo_chip: true           # false = white logos directly on the header
     # logos: false              # true = options(grcthemes.logos); or "C:/my/logos" (folder with
     #                           # logo_* files); or ["a.png", "b.png"]
@@ -92,6 +93,9 @@ output:
 
 Inside a chunk, `grc_themes()` lists the themes installed:
 `r paste(grc_themes(), collapse = ", ")`.
+
+`fonts:` swaps the fonts of titles, text and accents, with any theme. The sets:
+`r paste(grc_fonts()$name, collapse = ", ")` (see `grc_fonts()`).
 
 # Text
 
@@ -370,6 +374,7 @@ plotly::plot_ly(ndvi, x = ~day, y = ~ndvi, color = ~site,
 |---|---|
 | `greenOlive()` | the output format (`output: grcthemes::greenOlive`) |
 | `grc_themes()` | themes installed |
+| `grc_fonts()` | font sets for the `fonts:` option |
 | `grc_gallery(files, captions)` | gallery from image files |
 | `greenOlive_colors()`, `greenOlive_palette` | colours |
 | `scale_colour_greenOlive()`, `scale_fill_greenOlive()` | discrete scales |
